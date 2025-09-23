@@ -12,11 +12,11 @@ import (
 
 const weatherApiUrl = "https://wttr.in"
 
-func GetWeather(geo *geo.Geo, format int) (string, error) {
+func GetWeather(geo *geo.Geo, format int) ([]byte, error) {
   baseUrl, err := url.Parse(weatherApiUrl + "/" + geo.City)
 
   if err != nil {
-    return "", err;
+    return nil, err;
   }
 
   params := url.Values{}
@@ -28,19 +28,19 @@ func GetWeather(geo *geo.Geo, format int) (string, error) {
   res, err := http.Get(baseUrl.String())
 
   if err != nil {
-    return "", err;
+    return nil, err;
   }
 
   if res.StatusCode != 200 {
     errMessage := fmt.Sprintf("Request error code %d", res.StatusCode)
-    return "", errors.New(errMessage)
+    return nil, errors.New(errMessage)
   }
 
   body, err:= io.ReadAll(res.Body)
 
   if err != nil {
-    return "", err;
+    return nil, err;
   }
 
-  return string(body), nil;
+  return body, nil;
 }

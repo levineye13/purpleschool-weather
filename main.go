@@ -26,5 +26,5 @@ func main() {
     return
   }
 
-  fmt.Println(weatherData)
+  fmt.Println(string(weatherData))
 }
