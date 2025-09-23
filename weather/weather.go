@@ -12,7 +12,13 @@ import (
 
 const weatherApiUrl = "https://wttr.in"
 
+var ErrWrongFormat = errors.New("FORMAT_ERROR")
+
 func GetWeather(geo *geo.Geo, format int) ([]byte, error) {
+  if format < 1 || format > 4 {
+    return nil, ErrWrongFormat
+  }
+
   baseUrl, err := url.Parse(weatherApiUrl + "/" + geo.City)
 
   if err != nil {

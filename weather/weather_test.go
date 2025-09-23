@@ -1,6 +1,7 @@
 package weather_test
 
 import (
+	"errors"
 	"purpleschool/weather/geo"
 	"purpleschool/weather/weather"
 	"strings"
@@ -18,9 +19,21 @@ func TestGetWeather(t *testing.T) {
     t.Error(error.Error())
   }
 
-  weather := string(weatherData)
+  if !strings.Contains(string(weatherData), geo.City) {
+    t.Errorf("Получено %s, ожидалось %s", weatherData, geo.City)
+  }
+}
 
-  if !strings.Contains(weather, geo.City) {
-    t.Errorf("Получено %s, ожидалось %s", weather, geo.City)
+func TestGetWeatherWrongFormat(t *testing.T) {
+  format := 101
+
+  geo := geo.Geo{
+    City: "London",
+  }
+
+  _, error := weather.GetWeather(&geo, format)
+
+  if !errors.Is(error, weather.ErrWrongFormat) {
+    t.Errorf("Получено %s, ожидалось %s", error, weather.ErrWrongFormat)
   }
 }
